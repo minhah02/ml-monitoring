@@ -1,0 +1,109 @@
+# ============================================
+# SIMULATION CONFIGURATION - CREDIT CARD FRAUD
+# ============================================
+
+# API Endpoints
+api:
+  prediction_url: "http://localhost:8000/predict"
+  health_url: "http://localhost:8000/health"
+  evidently_capture_url: "http://localhost:8001/capture"
+  evidently_analyze_url: "http://localhost:8001/analyze"
+
+# Model Configuration
+model:
+  name: "creditcard_fraud_model"
+  version: "5"
+  feature_count: 29  # V1..V28 + Amount
+
+# Credit Card Features (no ranges needed, generator will handle)
+features:
+  V1: {}
+  V2: {}
+  V3: {}
+  V4: {}
+  V5: {}
+  V6: {}
+  V7: {}
+  V8: {}
+  V9: {}
+  V10: {}
+  V11: {}
+  V12: {}
+  V13: {}
+  V14: {}
+  V15: {}
+  V16: {}
+  V17: {}
+  V18: {}
+  V19: {}
+  V20: {}
+  V21: {}
+  V22: {}
+  V23: {}
+  V24: {}
+  V25: {}
+  V26: {}
+  V27: {}
+  V28: {}
+  Amount: {}
+  Class: {}
+
+# Simulation Scenarios
+scenarios:
+  normal:
+    description: "Normal traffic without drift"
+    drift_multiplier: 1.0
+    noise_level: 0.0
+    
+  slight_drift:
+    description: "Slight drift in 2-3 features"
+    drift_multiplier: 1.1
+    noise_level: 0.05
+    affected_features: 3
+    
+  moderate_drift:
+    description: "Moderate drift in 5-8 features"
+    drift_multiplier: 1.2
+    noise_level: 0.1
+    affected_features: 6
+    
+  severe_drift:
+    description: "Severe drift in most features"
+    drift_multiplier: 1.5
+    noise_level: 0.2
+    affected_features: 15
+    
+  sudden_shift:
+    description: "Sudden distribution shift"
+    drift_multiplier: 2.0
+    noise_level: 0.3
+    affected_features: 20
+
+# Traffic Patterns
+traffic:
+  burst:
+    requests_per_second: 10
+    duration_seconds: 60
+    description: "High traffic burst"
+    
+  steady:
+    requests_per_second: 2
+    duration_seconds: 300
+    description: "Steady traffic flow"
+    
+  gradual:
+    start_rps: 1
+    end_rps: 10
+    duration_seconds: 180
+    description: "Gradually increasing traffic"
+
+# Default Settings
+defaults:
+  requests_per_second: 2
+  duration_seconds: 60
+  scenario: "normal"
+  capture_to_evidently: true
+  analyze_after_completion: true
+  show_progress: true
+  log_level: "INFO"
+  fraud_rate: 0.002   # mặc định 0.2% fraudulent transactions
